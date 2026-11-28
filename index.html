@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debojit Ghosh Pritom | Developer & Creator</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --text-main: #e6edf3;
+            --text-muted: #8b949e;
+            --accent: #58a6ff;
+            --accent-hover: #79c0ff;
+            --border: #30363d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.65;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 720px;
+        }
+
+        header {
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            color: var(--accent);
+            background: rgba(88, 166, 255, 0.1);
+            border: 1px solid rgba(88, 166, 255, 0.3);
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            margin-bottom: 0.9rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        section {
+            margin-bottom: 2.2rem;
+        }
+
+        h2 {
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        .bio {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            color: var(--text-main);
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .card {
+            display: block;
+            text-decoration: none;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.35rem;
+        }
+
+        .card:hover .card-title {
+            color: var(--accent-hover);
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-pill {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        footer {
+            margin-top: 3rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="tag">~/debojitghoshpritom</div>
+            <h1>Debojit Ghosh Pritom</h1>
+            <p class="subtitle">Software Developer in the making • Open Source • Science &amp; Tech</p>
+        </header>
+
+        <section>
+            <h2>// about</h2>
+            <div class="bio">
+                <p>
+                    আমি দেবজীৎ ঘোষ প্রীতম। সফটওয়্যার ডেভেলপমেন্ট, ওপেন-সোর্স কন্ট্রিবিউশন, পাইথন, লিনাক্স এবং ইলেকট্রনিক্স ও বিজ্ঞানের নানা বিষয় নিয়ে কাজ করতে ভালোবাসি। হালকা, পরিচ্ছন্ন এবং কাজের টুলস দিয়ে সমাধান খুঁজতেই বেশি স্বাচ্ছন্দ্য বোধ করি।
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h2>// blogs &amp; publications</h2>
+            <div class="links-grid">
+                <a class="card" href="https://debojit25bd.blogspot.com" target="_blank" rel="noopener noreferrer">
+                    <div class="card-title">debojit25bd →</div>
+                    <div class="card-desc">আমার ব্যক্তিগত ব্লগ—নোট, চিন্তাভাবনা ও নানা অভিজ্ঞতার সংকলন।</div>
+                </a>
+
+                <a class="card" href="https://ggantorongo.blogspot.com" target="_blank" rel="noopener noreferrer">
+                    <div class="card-title">জ্ঞানতরঙ্গ (ggantorongo) →</div>
+                    <div class="card-desc">বিজ্ঞান, মহাবিশ্ব ও অনুসন্ধানভিত্তিক লেখালেখির প্রকাশনা।</div>
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <h2>// focus_areas</h2>
+            <div class="skills">
+                <span class="skill-pill">Python</span>
+                <span class="skill-pill">Linux &amp; CLI</span>
+                <span class="skill-pill">Open Source</span>
+                <span class="skill-pill">HTML / CSS</span>
+                <span class="skill-pill">Microcontrollers</span>
+            </div>
+        </section>
+
+        <footer>
+            <span>Built with clean HTML &amp; CSS</span>
+            <span>2026 • Debojit Ghosh Pritom</span>
+        </footer>
+    </div>
+</body>
+</html>
