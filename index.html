@@ -13,6 +13,8 @@
             --accent: #58a6ff;
             --accent-hover: #79c0ff;
             --border: #30363d;
+            --fb-color: #1877f2;
+            --fb-hover: #1f86ff;
         }
 
         * {
@@ -138,6 +140,32 @@
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         }
 
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .fb-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            background-color: var(--fb-color);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.65rem 1.2rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .fb-btn:hover {
+            background-color: var(--fb-hover);
+            transform: translateY(-1px);
+        }
+
         footer {
             margin-top: 3rem;
             padding-top: 1.25rem;
@@ -193,10 +221,15 @@
                 <span class="skill-pill">Microcontrollers</span>
             </div>
         </section>
-<a href ="https://www.facebook.com/profile.php?id=61596162658849"target=" _blank"rel="noopener noreferrer"
-class ="fb-btn">
-Facebook
-</a>
+
+        <section>
+            <h2>// connect</h2>
+            <div class="social-links">
+                <a href="https://www.facebook.com/profile.php?id=61596162658849" target="_blank" rel="noopener noreferrer" class="fb-btn">
+                    Facebook →
+                </a>
+            </div>
+        </section>
 
         <footer>
             <span>Built with clean HTML &amp; CSS</span>
