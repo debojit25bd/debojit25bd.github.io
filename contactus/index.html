@@ -1,1 +1,199 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>যোগাযোগ / Contact — Debojit Ghosh Pritom</title>
+    <meta name="description" content="দেবজীৎ ঘোষ প্রীতমের সাথে যোগাযোগের ফর্ম।">
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --text-main: #e6edf3;
+            --text-muted: #8b949e;
+            --accent: #58a6ff;
+            --accent-hover: #79c0ff;
+            --border: #30363d;
+            --danger: #f85149;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.65;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container { width: 100%; max-width: 720px; }
+
+        header {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            color: var(--accent);
+            background: rgba(88, 166, 255, 0.1);
+            border: 1px solid rgba(88, 166, 255, 0.3);
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            margin-bottom: 0.9rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+        .subtitle { color: var(--text-muted); font-size: 0.98rem; }
+
+        form {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-top: 0.6rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        .req { color: var(--danger); }
+
+        input, textarea {
+            width: 100%;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.7rem 0.85rem;
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input::placeholder, textarea::placeholder { color: #5c6570; }
+
+        input:focus, textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15);
+        }
+
+        textarea { resize: vertical; min-height: 130px; }
+
+        .submit-btn {
+            margin-top: 1.2rem;
+            align-self: flex-start;
+            background-color: var(--accent);
+            color: #0d1117;
+            font-weight: 700;
+            font-size: 0.98rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            padding: 0.75rem 1.6rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .note {
+            margin-top: 1.2rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 1.5rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover { color: var(--accent-hover); text-decoration: underline; }
+
+        footer {
+            margin-top: 2.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        @media (max-width: 480px) {
+            form { padding: 1.1rem; }
+            .submit-btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="tag">~/contactus</div>
+            <h1>যোগাযোগ / Contact Us</h1>
+            <p class="subtitle">প্রশ্ন, মতামত বা লেখা পাঠাতে নিচের ফর্মটি পূরণ করুন।</p>
+        </header>
+
+        <!-- FormSubmit: debojitghoshpritom@gmail.com -->
+        <form action="https://formsubmit.co/debojitghoshpritom@gmail.com" method="POST">
+
+            <!-- FormSubmit সেটিংস -->
+            <input type="hidden" name="_subject" value="নতুন বার্তা — debojit25bd.github.io">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://debojit25bd.github.io/">
+            <!-- স্প্যাম হানিবিরি ফিল্ড (লুকানো) -->
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+            <label for="name">নাম <span class="req">*</span></label>
+            <input id="name" name="name" type="text" placeholder="আপনার নাম লিখুন" required>
+
+            <label for="subject">বিষয়</label>
+            <input id="subject" name="subject" type="text" placeholder="বার্তার বিষয়">
+
+            <label for="email">মেইল এড্রেস <span class="req">*</span></label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+            <label for="message">মেসেজ <span class="req">*</span></label>
+            <textarea id="message" name="message" placeholder="আপনার বার্তা লিখুন..." required></textarea>
+
+            <button type="submit" class="submit-btn">বার্তা পাঠান →</button>
+        </form>
+
+        <p class="note">
+            * চিহ্নিত ঘরগুলো অবশ্যই পূরণ করতে হবে। বার্তা সরাসরি
+            <strong>debojitghoshpritom@gmail.com</strong> এ পৌঁছাবে।
+        </p>
+
+        <a href="../" class="back-link">← হোমপেজে ফিরে যান</a>
+
+        <footer>
+            <span>Built with clean HTML &amp; CSS</span>
+            <span>2026 • Debojit Ghosh Pritom</span>
+        </footer>
+    </div>
+</body>
+</html>
