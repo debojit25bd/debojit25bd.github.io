@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>পাইথন শিখি ভুল থেকে</title>
+<style>
+    @page { size: A4; margin: 2cm; }
+    body {
+        font-family: "Noto Sans Bengali", "Nirmala UI", sans-serif;
+        font-size: 12.5pt;
+        line-height: 1.8;
+        color: #222;
+    }
+    h1 { color: #1a5276; text-align: center; font-size: 26pt; margin-top: 40px; }
+    h2 { color: #2874a6; border-bottom: 2px solid #2874a6; padding-bottom: 5px; margin-top: 30px; page-break-before: always; }
+    h2:first-of-type { page-break-before: avoid; }
+    h3 { color: #1a5276; margin-top: 18px; }
+    .subtitle { text-align: center; font-size: 16pt; color: #555; margin-bottom: 40px; }
+    .badge { text-align: center; font-style: italic; color: #666; margin-bottom: 30px; }
+    code {
+        background: #f4f4f4; padding: 2px 6px; border-radius: 4px;
+        font-family: "Consolas", "Courier New", monospace; font-size: 11pt;
+    }
+    pre {
+        background: #f4f4f4; padding: 12px; border-radius: 6px;
+        border-left: 4px solid #2874a6; overflow-x: auto; page-break-inside: avoid;
+    }
+    pre code { background: none; padding: 0; font-size: 11pt; }
+    .tip {
+        background: #eafaf1; border-left: 4px solid #27ae60;
+        padding: 12px; margin: 15px 0; border-radius: 4px;
+    }
+    .warn {
+        background: #fff4e6; border-left: 4px solid #e67e22;
+        padding: 12px; margin: 15px 0; border-radius: 4px;
+    }
+    .know { background: #eaf2f8; padding: 10px; border-radius: 4px; margin: 10px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #d6eaf8; }
+    ul, ol { margin-left: 20px; }
+    .cover { text-align: center; padding-top: 100px; }
+    .cover .line { font-size: 14pt; color: #555; margin: 10px 0; }
+</style>
+</head>
+<body>
+
+<!-- কভার -->
+<div class="cover">
+    <h1>পাইথন শিখি ভুল থেকে</h1>
+    <p class="subtitle">বিগিনারদের জন্য সহজ গাইড</p>
+    <p class="line">—— ৮টি অধ্যায়ে সম্পূর্ণ পথচলা ——</p>
+    <p class="line">"সবাই জানে, তবু ভুল করে"</p>
+</div>
+
+<!-- অধ্যায় ১ -->
+<h2>অধ্যায় ১: পাইথন শুরু করার আগে</h2>
+
+<h3>১.১ যে ভুলটা সবাই করে</h3>
+<p>পাইথন শিখতে গিয়ে বেশিরভাগ বিগিনার প্রথমে অনেক ভিডিও দেখেন, কিন্তু নিজে কোড লেখেন না। ফলে মনে হয় "সব বুঝেছি", কিন্তু লিখতে গেলেই আটকে যান।</p>
+<div class="know">
+<strong>সবাই জানে:</strong> কোড দেখলে শেখা হয়।<br>
+<strong>কিন্তু ভুল করে:</strong> শুধু দেখে শেখা যায় না—নিজে লিখতে হয়।
+</div>
+
+<h3>১.২ কেন এই ভুল হয়</h3>
+<p>ভিডিও দেখায় আরাম আছে, আর নিজে লেখায় ভুল হওয়ার ভয়। কিন্তু প্রোগ্রামিং পেশির মতো—যত লিখবেন ততই আসবে।</p>
+
+<h3>১.৩ ভুল কোড</h3>
+<pre><code>print("আমি পাইথন শিখছি!)</code></pre>
+<div class="warn"><strong>এরর:</strong> <code>SyntaxError</code> — শেষে কোটেশন বন্ধ করা হয়নি।</div>
+
+<h3>১.৪ সঠিক কোড</h3>
+<pre><code>print("আমি পাইথন শিখছি!")</code></pre>
+<p><strong>আউটপুট:</strong> আমি পাইথন শিখছি!</p>
+
+<h3>১.৫ মনে রাখার টিপস</h3>
+<div class="tip">
+<ul>
+<li>প্রতিদিন অন্তত ১৫–২০ মিনিট নিজে কোড লিখুন।</li>
+<li>ভিডিও দেখার পর পজ দিয়ে নিজে লিখুন।</li>
+<li><code>print</code> সব ছোট হাতের অক্ষরে লিখতে হবে।</li>
+<li>স্ট্রিংয়ের দুই পাশে কোটেশন থাকতে হবে।</li>
+</ul>
+</div>
+
+<h3>১.৬ অনুশীলন</h3>
+<ol>
+<li>নিজের নাম প্রিন্ট করুন।</li>
+<li>প্রিয় খাবারের নাম প্রিন্ট করুন।</li>
+<li>দুটি সংখ্যা যোগ করে ফল প্রিন্ট করুন।</li>
+</ol>
+
+<!-- অধ্যায় ২ -->
+<h2>অধ্যায় ২: ভ্যারিয়েবল ও ডেটা টাইপ</h2>
+
+<h3>২.১ যে ভুলটা সবাই করে</h3>
+<p><code>input()</code> দিয়ে ইনপুট নিয়ে সরাসরি যোগ করতে যায়।</p>
+<div class="know">
+<strong>সবাই জানে:</strong> <code>input()</code> দিয়ে ইনপুট নিতে হয়।<br>
+<strong>কিন্তু ভুল করে:</strong> <code>input()</code> সবসময় <strong>স্ট্রিং</strong> রিটার্ন করে—এটা ভুলে যায়।
+</div>
+
+<h3>২.২ কেন এই ভুল হয়</h3>
+<p><code>"5" + 1</code> মানে পাইথন বোঝে "স্ট্রিংয়ের সাথে সংখ্যা জোড়া"—যা সম্ভব নয়।</p>
+
+<h3>২.৩ ভুল কোড</h3>
+<pre><code>age = input("তোমার বয়স কত? ")
+next_year = age + 1</code></pre>
+<div class="warn"><strong>এরর:</strong> <code>TypeError: can only concatenate str (not "int") to str</code></div>
+
+<h3>২.৪ সঠিক কোড</h3>
+<pre><code>age = int(input("তোমার বয়স কত? "))
+next_year = age + 1
+print("আগামী বছর তোমার বয়স হবে", next_year)</code></pre>
+
+<h3>২.৫ মনে রাখার টিপস</h3>
+<div class="tip">
+<ul>
+<li><code>input()</code> এর ফল সবসময় স্ট্রিং।</li>
+<li>সংখ্যা নিতে চাইলে <code>int()</code> বা <code>float()</code> ব্যবহার করুন।</li>
+<li><code>type()</code> দিয়ে যেকোনো সময় ডেটা টাইপ চেক করতে পারেন।</li>
+</ul>
+</div>
+
+<h3>২.৬ অনুশীলন</h3>
+<ol>
+<li>দুটি সংখ্যা ইনপুট নিয়ে যোগফল প্রিন্ট করুন।</li>
+<li><code>type("5")</code> এবং <code>type(5)</code> এর আউটপুট দেখুন।</li>
+</ol>
+
+<!-- অধ্যায় ৩ -->
+<h2>অধ্যায় ৩: ইনডেন্টেশন ও সিনট্যাক্স</h2>
+
+<h3>৩.১ যে ভুলটা সবাই করে</h3>
+<p>ট্যাব আর স্পেস মিশিয়ে দেয়। ফলে <code>IndentationError</code> আসে।</p>
+<div class="know">
+<strong>সবাই জানে:</strong> পাইথনে ইনডেন্টেশন লাগে।<br>
+<strong>কিন্তু ভুল করে:</strong> এক জায়গায় ট্যাব, আরেক জায়গায় স্পেস দেয়।
+</div>
+
+<h3>৩.২ কেন এই ভুল হয়</h3>
+<p>পাইথন ইনডেন্টেশনকে কোড ব্লক বোঝার জন্য ব্যবহার করে। ট্যাব আর স্পেস আলাদা ক্যারেক্টার—তাই গুলিয়ে যায়।</p>
+
+<h3>৩.৩ ভুল কোড</h3>
+<pre><code>if True:
+    print("হ্যালো")   # ৪ স্পেস
+	print("বাই")     # ট্যাব</code></pre>
+<div class="warn"><strong>এরর:</strong> <code>TabError</code></div>
+
+<h3>৩.৪ সঠিক কোড</h3>
+<pre><code>if True:
+    print("হ্যালো")
+    print("বাই")</code></pre>
+
+<h3>৩.৫ মনে রাখার টিপস</h3>
+<div class="tip">
+<ul>
+<li>সব সময় <strong>৪টি স্পেস</strong> ব্যবহার করুন, ট্যাব নয়।</li>
+<li>VS Code / PyCharm এ "Convert Tab to Spaces" চালু রাখুন।</li>
+<li>কোলন (<code>:</code>) এর পরের লাইন অবশ্যই ইনডেন্ট হবে।</li>
+</ul>
+</div>
+
+<h3>৩.৬ অনুশীলন</h3>
+<p>একটি <code>if</code> ব্লক লিখুন যেখানে দুই লাইন ইনডেন্ট করা থাকবে এবং রান করুন।</p>
+
+<!-- অধ্যায় ৪ -->
+<h2>অধ্যায় ৪: লুপ ও কন্ডিশন</h2>
+
+<h3>৪.১ যে ভুলটা সবাই করে</h3>
+<p><code>=</code> আর <code>==</code> গুলিয়ে ফেলে।</p>
+<div class="know">
+<strong>সবাই জানে:</strong> তুলনা করতে <code>==</code> লাগে।<br>
+<strong>কিন্তু ভুল করে:</strong> <code>if x = 5:</code> লেখে।
+</div>
+
+<h3>৪.২ কেন এই ভুল হয়</h3>
+<p><code>=</code> মানে অ্যাসাইনমেন্ট, <code>==</code> মানে তুলনা। চোখের সামনে দুটো সমান চিহ্ন থাকলেও কাজ আলাদা।</p>
+
+<h3>৪.৩ ভুল কোড</h3>
+<pre><code>x = 5
+if x = 5:
+    print("সমান")</code></pre>
+<div class="warn"><strong>এরর:</strong> <code>SyntaxError</code></div>
+
+<h3>৪.৪ সঠিক কোড</h3>
+<pre><code>x = 5
+if x == 5:
+    print("সমান")</code></pre>
+
+<h3>৪.৫ মনে রাখার টিপস</h3>
+<div class="tip">
+<ul>
+<li>মান বসাতে <code>=</code>, তুলনা করতে <code>==</code>।</li>
+<li><code>!=</code> মানে "সমান নয়"।</li>
+<li><code>break</code> লুপ থেকে বের করে দেয়, <code>continue</code> পরের ধাপে যায়।</li>
+</ul>
+</div>
+
+<h3>৪.৬ অনুশীলন</h3>
+<ol>
+<li>১ থেকে ১০ পর্যন্ত সংখ্যা প্রিন্ট করুন <code>for</code> লুপ দিয়ে।</li>
+<li>জোড় সংখ্যা ছাড়ুন <code>continue</code> দিয়ে।</li>
+</ol>
+
+<!-- অধ্যায় ৫ -->
+<h2>অধ্যায় ৫: লিস্ট, টাপল, ডিকশনারি</h2>
+
+<h3>৫.১ যে ভুলটা সবাই করে</h3>
+<p><code>range(len(lst))</code> ব্যবহার করে অপ্রয়োজনে জটিলতা বাড়ায়।</p>
+<div class="know">
+<strong>সবাই জানে:</strong> লিস্টে ঘুরতে <code>for</code> লাগে।<br>
+<strong>কিন্তু ভুল করে:</strong> প্রতিটি আইটেমের জন্য ইনডেক্স বানিয়ে কোড জটিল করে।
+</div>
+
+<h3>৫.২ কেন এই ভুল হয়</h3>
+<p>C/Java থেকে শেখা অভ্যাস পাইথনে ঢুকে পড়ে। পাইথন সরাসরি আইটেমে ঘুরতে দেয়।</p>
+
+<h3>৫.৩ ভুল কোড</h3>
+<pre><code>fruits = ["আম", "কাঁঠাল", "লিচু"]
+for i in range(len(fruits)):
+    print(fruits[i])</code></pre>
+
+<h3>৫.৪ সঠিক কোড</h3>
+<pre><code>fruits = ["আম", "কাঁঠাল", "লিচু"]
+for fruit in fruits:
+    print(fruit)</code></pre>
+
+<h3>৫.৫ মনে রাখার টিপস</h3>
+<div class="tip">
+<ul>
+<li>লিস্ট <strong>মিউটেবল</strong>, টাপল <strong>ইমিউটেবল</strong>।</li>
+<li>ডিকশনারিতে <code>get()</code> ব্যবহার করুন—<code>KeyError</code> এড়াতে।</li>
+<li><code>enumerate()</code> দিয়ে ইনডেক্স আর আইটেম একসাথে পাওয়া যায়।</li>
+</ul>
+</div>
+
+<h3>৫.৬ অনুশীলন</h3>
+<ol>
+<li>একটি ডিকশনারিতে ৩ জনের নাম-বয়স রাখুন, সব প্রিন্ট করুন।</li>
+<li>লিস্টের সব সংখ্যার যোগফল বের করুন <code>sum()</code> দিয়ে।</li>
+</ol>
+
+<!-- অধ্যায় ৬ -->
+<h2>অধ্যায় ৬: ফাংশন ও মডিউল</h2>
+
+<h3>৬.১ যে ভুলটা সবাই করে</h3>
+<p>নিজের ফাইলের নাম স্ট্যান্ডার্ড মডিউলের মতো রাখে। যেমন <code>random.py</code>।</p>
+<div class="know">
+<strong>সবাই জানে:</strong> <code>import random</code> লিখতে হয়।<br>
+<strong>কিন্তু ভুল করে:</strong> নিজের ফাইলের নাম <code>random.py</code> রাখে—তখন নিজের ফাইলকেই ইমপোর্ট করে।
+</div>
+
+<h3>৬.২ কেন এই ভুল হয়</h3>
+<p>পাইথন আগে বর্তমান ফোল্ডারে খোঁজে, তারপর লাইব্রেরিতে। তাই নাম মিলে গেলে গুলিয়ে যায়।</p>
+
+<h3>৬.৩ ভুল কোড</h3>
+<pre><code># ফাইলের নাম: random.py  (ভুল!)
+import random
+print(random.randint(1, 10))</code></pre>
+<div class="warn"><strong>এরর:</strong> <code>AttributeError: module 'random' has no attribute 'randint'</code></div>
+
+<h3>৬.৪ সঠিক কোড</h3>
+<pre><code># ফাইলের নাম: my_random.py  (ঠিক!)
+import random
+print(random.randint(1, 10))</code></pre>
+
+<h3>৬.৫ মনে রাখার টিপস</h3>
+<div class="tip">
+<ul>
+<li>ফাইলের নাম কখনো স্ট্যান্ডার্ড মডিউলের নামে রাখবেন না।</li>
+<li>ফাংশনের ভেতরে <code>return</code> ভুলে যাবেন না—না দিলে <code>None</code> ফেরে।</li>
+<li>ডিফল্ট আর্গুমেন্ট mutable (যেমন <code>[]</code>) দেবেন না।</li>
+</ul>
+</div>
+
+<h3>৬.৬ অনুশীলন</h3>
+<ol>
+<li><code>add(a, b)</code> নামে একটি ফাংশন লিখুন যা যোগফল রিটার্ন করে।</li>
+<li><code>greet(name="বন্ধু")</code> ফাংশন লিখুন যা ডিফল্ট নাম ব্যবহার করে।</li>
+</ol>
+
+<!-- অধ্যায় ৭ -->
+<h2>অধ্যায় ৭: এরর মেসেজ পড়া</h2>
+
+<h3>৭.১ যে ভুলটা সবাই করে</h3>
+<p>এরর দেখলেই ভয় পায়, কোড মুছে ফেলে। অথচ এররই সবচেয়ে বড় শিক্ষক।</p>
+<div class="know">
+<strong>সবাই জানে:</strong> এরর মানে কিছু ভুল আছে।<br>
+<strong>কিন্তু ভুল করে:</strong> এরর মেসেজ না পড়ে অনুমান করে সমাধান খোঁজে।
+</div>
+
+<h3>৭.২ কেন এই ভুল হয়</h3>
+<p>এরর মেসেজ ইংরেজিতে, মনে হয় কঠিন। আসলে শেষ লাইনটাই সব বলে দেয়।</p>
+
+<h3>৭.৩ ভুল কোড</h3>
+<pre><code>print(নাম)</code></pre>
+<div class="warn"><strong>এরর:</strong> <code>NameError: name 'নাম' is not defined</code></div>
+
+<h3>৭.৪ সঠিক কোড</h3>
+<pre><code>নাম = "রাহুল"
+print(নাম)</code></pre>
+
+<h3>৭.৫ মনে রাখার টিপস</h3>
+<div class="tip">
+<ul>
+<li>এরর মেসেজের <strong>শেষ লাইন</strong> পড়ুন—সেখানেই আসল কারণ।</li>
+<li><code>NameError</code> = নাম ভুল/ডিফাইন করা হয়নি।</li>
+<li><code>TypeError</code> = টাইপ মিলছে না।</li>
+<li><code>IndentationError</code> = স্পেস/ট্যাব সমস্যা।</li>
+<li><code>IndexError</code> = লিস্টের বাইরের ইনডেক্স।</li>
+</ul>
+</div>
+
+<h3>৭.৬ অনুশীলন</h3>
+<p>ইচ্ছাকৃতভাবে <code>1/0</code> লিখে <code>ZeroDivisionError</code> দেখুন, তারপর <code>try/except</code> দিয়ে ধরুন।</p>
+
+<!-- অধ্যায় ৮ -->
+<h2>অধ্যায় ৮: ছোট প্রজেক্ট</h2>
+
+<h3>৮.১ যে ভুলটা সবাই করে</h3>
+<p>শেখা জিনিস দিয়ে কিছু বানায় না—তাই ভুলে যায়।</p>
+<div class="know">
+<strong>সবাই জানে:</strong> প্রজেক্ট করলে শেখা পাকা হয়।<br>
+<strong>কিন্তু ভুল করে:</strong> "আরও শিখি, তারপর বানাব" বলে কখনো বানায় না।
+</div>
+
+<h3>৮.২ প্রজেক্ট ১: ক্যালকুলেটর</h3>
+<pre><code>def calculator():
+    a = float(input("প্রথম সংখ্যা: "))
+    b = float(input("দ্বিতীয় সংখ্যা: "))
+    op = input("অপারেশন (+, -, *, /): ")
+    if op == "+":
+        print(a + b)
+    elif op == "-":
+        print(a - b)
+    elif op == "*":
+        print(a * b)
+    elif op == "/":
+        if b != 0:
+            print(a / b)
+        else:
+            print("শূন্য দিয়ে ভাগ করা যায় না")
+    else:
+        print("অজানা অপারেশন")
+
+calculator()</code></pre>
+
+<h3>৮.৩ প্রজেক্ট ২: নাম-বয়স ডিকশনারি</h3>
+<pre><code>people = {}
+while True:
+    name = input("নাম (শেষ করতে খালি দিন): ")
+    if not name:
+        break
+    age = int(input("বয়স: "))
+    people[name] = age
+
+for name, age in people.items():
+    print(f"{name} — {age} বছর")</code></pre>
+
+<h3>৮.৪ মনে রাখার টিপস</h3>
+<div class="tip">
+<ul>
+<li>ছোট প্রজেক্ট দিয়ে শুরু করুন।</li>
+<li>প্রতিটি প্রজেক্ট GitHub এ রাখুন।</li>
+<li>কোডে কমেন্ট লিখুন—ভবিষ্যতে নিজেই বুঝবেন।</li>
+</ul>
+</div>
+
+<h3>৮.৫ অনুশীলন</h3>
+<ol>
+<li>উপরের ক্যালকুলেটরে <code>%</code> (ভাগশেষ) যোগ করুন।</li>
+<li>একটি প্রোগ্রাম লিখুন যা লিস্টে থাকা সংখ্যাগুলোর গড় বের করে।</li>
+</ol>
+
+<!-- শেষ পাতা -->
+<h2>🎉 শেষ কথা</h2>
+<p>এই বইয়ের প্রতিটি অধ্যায়ে একটি করে "সবাই জানে কিন্তু ভুল করে" প্যাটার্ন দেখানো হয়েছে। এখন আপনার কাজ—প্রতিদিন অন্তত একটি ছোট প্রোগ্রাম লেখা।</p>
+<p><strong>মনে রাখবেন:</strong> প্রোগ্রামিং শেখা মানে মুখস্থ নয়—অভ্যাস। যত ভুল করবেন, তত শিখবেন।</p>
+
+</body>
+</html>
