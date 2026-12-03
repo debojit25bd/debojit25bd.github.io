@@ -272,6 +272,38 @@
             color: var(--text-muted);
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         }
+
+        /* Lightbox preview */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 0.75rem;
+            padding: 1rem;
+            z-index: 2000;
+            cursor: zoom-out;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .lightbox-caption {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            text-align: center;
+        }
     </style>
     <meta name="description" content="Debojit Ghosh Pritom (দেবজীৎ ঘোষ প্রীতম) এর ব্যক্তিগত ওয়েবসাইট ও ব্লগ।">
     <link rel="canonical" href="https://debojit25bd.github.io/">
@@ -344,39 +376,21 @@
             <h2>// gallery</h2>
             <div class="gallery">
             <figure class="gallery-item">
-                <a href="./images/cert-1.jpg" target="_blank" rel="noopener noreferrer">
-                    <img src="./images/cert-1.jpg" alt="Certificate title 1" loading="lazy">
+                <a href="./images/azzaiz.jpg">
+                    <img src="./images/azzaiz.jpg" alt="অভিনেতা ও ডাক্তার এজাজুল ইসলামের হাত থেকে মাসিক কুইজের পুরস্কার নিচ্ছি" loading="lazy">
                 </a>
                 <figcaption>
-                    <span class="caption">সার্টিফিকেটের নাম ১</span>
-                    <time class="date" datetime="2025-01-15">15 Jan 2025</time>
+                    <span class="caption">স্কুলের মাসিক কুইজের পুরস্কার গ্রহণ</span>
+                    <time class="date" datetime="2025-05-26">২৬ মে ২০২৫</time>
                 </figcaption>
             </figure>
             <figure class="gallery-item">
-                <a href="./images/cert-2.jpg" target="_blank" rel="noopener noreferrer">
-                    <img src="./images/cert-2.jpg" alt="Certificate title 2" loading="lazy">
+                <a href="./images/medals.jpg">
+                    <img src="./images/medals.jpg" alt="আমার পাওয়া মেডেল ও ব্যাজ" loading="lazy">
                 </a>
                 <figcaption>
-                    <span class="caption">সার্টিফিকেটের নাম ২</span>
-                    <time class="date" datetime="2025-03-10">10 Mar 2025</time>
-                </figcaption>
-            </figure>
-            <figure class="gallery-item">
-                <a href="./images/medals.jpg" target="_blank" rel="noopener noreferrer">
-                    <img src="./images/photo-1.jpg" alt="Photo caption 1" loading="lazy">
-                </a>
-                <figcaption>
-                    <span class="caption">ছবির বিবরণ ১</span>
-                    <time class="date" datetime="2025-05-20">20 May 2025</time>
-                </figcaption>
-            </figure>
-            <figure class="gallery-item">
-                <a href="./images/azzaiz.jpg" target="_blank" rel="noopener noreferrer">
-                    <img src="./images/photo-2.jpg" alt="Photo caption 2" loading="lazy">
-                </a>
-                <figcaption>
-                    <span class="caption">ছবির বিবরণ ২</span>
-                    <time class="date" datetime="2025-08-05">05 Aug 2025</time>
+                    <span class="caption">আমার মেডেল ও ব্যাজ</span>
+                    <time class="date" datetime="2026-12-03">৩ ডিসেম্বর ২০২৬</time>
                 </figcaption>
             </figure>
             </div>
@@ -420,5 +434,46 @@
         <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path>
       </svg>
     </a>
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <img id="lightbox-img" src="" alt="">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
+    <script>
+    (function () {
+        var box = document.getElementById('lightbox');
+        var img = document.getElementById('lightbox-img');
+        var cap = document.getElementById('lightbox-caption');
+
+        function openBox(src, alt, caption) {
+            img.src = src;
+            img.alt = alt;
+            cap.textContent = caption;
+            box.classList.add('open');
+            box.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeBox() {
+            box.classList.remove('open');
+            box.setAttribute('aria-hidden', 'true');
+            img.src = '';
+        }
+
+        document.querySelectorAll('.gallery-item a').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                var item = link.closest('.gallery-item');
+                var caption = item.querySelector('.caption');
+                openBox(link.getAttribute('href'), link.querySelector('img').alt,
+                        caption ? caption.textContent : '');
+            });
+        });
+
+        box.addEventListener('click', closeBox);
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeBox();
+        });
+    })();
+    </script>
 </body>
 </html>
