@@ -221,6 +221,57 @@
             .github-corner:hover .octo-arm { animation: none; }
             .github-corner .octo-arm { animation: octocat-wave 560ms ease-in-out; }
         }
+
+        /* Image gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            margin: 0;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .gallery-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .gallery-item a {
+            display: block;
+        }
+
+        .gallery-item img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+        }
+
+        .gallery-item figcaption {
+            padding: 0.75rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .caption {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
     </style>
     <meta name="description" content="Debojit Ghosh Pritom (দেবজীৎ ঘোষ প্রীতম) এর ব্যক্তিগত ওয়েবসাইট ও ব্লগ।">
     <link rel="canonical" href="https://debojit25bd.github.io/">
@@ -286,6 +337,48 @@
                 <span class="skill-pill">Open Source</span>
                 <span class="skill-pill">HTML / CSS</span>
                 <span class="skill-pill">Microcontrollers</span>
+            </div>
+        </section>
+
+        <section>
+            <h2>// gallery</h2>
+            <div class="gallery">
+            <figure class="gallery-item">
+                <a href="./images/cert-1.jpg" target="_blank" rel="noopener noreferrer">
+                    <img src="./images/cert-1.jpg" alt="Certificate title 1" loading="lazy">
+                </a>
+                <figcaption>
+                    <span class="caption">সার্টিফিকেটের নাম ১</span>
+                    <time class="date" datetime="2025-01-15">15 Jan 2025</time>
+                </figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <a href="./images/cert-2.jpg" target="_blank" rel="noopener noreferrer">
+                    <img src="./images/cert-2.jpg" alt="Certificate title 2" loading="lazy">
+                </a>
+                <figcaption>
+                    <span class="caption">সার্টিফিকেটের নাম ২</span>
+                    <time class="date" datetime="2025-03-10">10 Mar 2025</time>
+                </figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <a href="./images/photo-1.jpg" target="_blank" rel="noopener noreferrer">
+                    <img src="./images/photo-1.jpg" alt="Photo caption 1" loading="lazy">
+                </a>
+                <figcaption>
+                    <span class="caption">ছবির বিবরণ ১</span>
+                    <time class="date" datetime="2025-05-20">20 May 2025</time>
+                </figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <a href="./images/photo-2.jpg" target="_blank" rel="noopener noreferrer">
+                    <img src="./images/photo-2.jpg" alt="Photo caption 2" loading="lazy">
+                </a>
+                <figcaption>
+                    <span class="caption">ছবির বিবরণ ২</span>
+                    <time class="date" datetime="2025-08-05">05 Aug 2025</time>
+                </figcaption>
+            </figure>
             </div>
         </section>
 
