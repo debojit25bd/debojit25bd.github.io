@@ -75,11 +75,22 @@
     const btn = document.getElementById('submitBtn');
     const status = document.getElementById('formStatus');
 
+    function startDotsAnimation(baseText) {
+      let dotCount = 0;
+      btn.textContent = baseText;
+      return setInterval(() => {
+        dotCount = (dotCount + 1) % 4;
+        btn.textContent = baseText + '.'.repeat(dotCount);
+      }, 350);
+    }
+
     form.addEventListener('submit', async function(e) {
       e.preventDefault();
       btn.disabled = true;
-      btn.textContent = 'পাঠানো হচ্ছে...';
-      status.textContent = '';
+      status.style.color = '#0b4f6c';
+      status.textContent = 'আপনার আবেদন সার্ভারে পাঠানো হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...';
+
+      const animInterval = startDotsAnimation('পাঠানো হচ্ছে');
 
       try {
         const response = await fetch(form.action, {
@@ -101,6 +112,7 @@
         status.style.color = '#c0392b';
         status.textContent = 'নেটওয়ার্ক সমস্যার কারণে পাঠানো যায়নি। আবার চেষ্টা করুন।';
       } finally {
+        clearInterval(animInterval);
         btn.disabled = false;
         btn.textContent = 'আবেদন পাঠান';
       }
