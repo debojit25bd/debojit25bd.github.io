@@ -35,6 +35,52 @@
             justify-content: center;
         }
 
+        /* Boot Sequence Overlay */
+        #boot-screen {
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.9rem;
+            padding: 1.75rem;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        #boot-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        #boot-log p {
+            margin: 0.45rem 0;
+            line-height: 1.45;
+            word-break: break-word;
+        }
+
+        .boot-ok {
+            color: #3fb950;
+            font-weight: 700;
+        }
+
+        .boot-info {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        #boot-skip {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            cursor: pointer;
+            padding-top: 1rem;
+            border-top: 1px dashed var(--border);
+        }
+
         .container {
             width: 100%;
             max-width: 720px;
@@ -186,7 +232,6 @@
             transform: translateY(-1px);
         }
 
-        /* যোগাযোগ বাটন */
         .contact-btn {
             background-color: var(--accent);
             color: #0d1117;
@@ -349,6 +394,12 @@
     <link rel="icon" type="image/png" href="./fevicon.png">
 </head>
 <body>
+    <!-- Boot Sequence Overlay -->
+    <div id="boot-screen" role="status" aria-live="polite">
+        <div id="boot-log"></div>
+        <div id="boot-skip">Press any key or tap to skip...</div>
+    </div>
+
     <div class="container">
         <header>
             <div class="tag">~/debojitghoshpritom</div>
@@ -406,7 +457,7 @@
                 <figcaption>
                     <span class="caption">স্কুলের মাসিক কুইজের পুরস্কার গ্রহণ</span>
                     <time class="date" datetime="2025-05-26">২৬ মে ২০২৫</time>
-                    <p class="desc"> আমাদের স্কুলে প্রতি মাসে কুইজ প্রতিযোগিতা হয়। সেই কুইজে বিজয়ী হয়ে অভিনেতা ও ডাক্তার এজাজুল ইসলামের হাত থেকে পুরস্কার নিচ্ছি।</p>
+                    <p class="desc">আমাদের স্কুলে প্রতি মাসে কুইজ প্রতিযোগিতা হয়। সেই কুইজে বিজয়ী হয়ে অভিনেতা ও ডাক্তার এজাজুল ইসলামের হাত থেকে পুরস্কার নিচ্ছি।</p>
                 </figcaption>
             </figure>
             <figure class="gallery-item">
@@ -416,7 +467,7 @@
                 <figcaption>
                     <span class="caption">আমার মেডেল ও ব্যাজ</span>
                     <time class="date" datetime="2026-12-03">৩ ডিসেম্বর ২০২৬</time>
-                    <p class="desc"> এখানে আমার ব্যাজ ও মেডেলগুলও আছে, যেমন COBD, বার্ষিক পরঈককহা বা ১০০% উপস্থিতি।।</p>
+                    <p class="desc">এখানে আমার ব্যাজ ও মেডেলগুলোও আছে, যেমন COBD, বার্ষিক পরীক্ষা বা ১০০% উপস্থিতি।</p>
                 </figcaption>
             </figure>
             <figure class="gallery-item">
@@ -426,7 +477,7 @@
                 <figcaption>
                     <span class="caption">২০২৬ এর শিক্ষা উৎসবের বিজ্ঞান প্রজেক্ট</span>
                     <time class="date" datetime="2026">২০২৬</time>
-                    <p class="desc">এ বছরের প্রজেক্ট। স্মার্ট সয়েল ময়শ্চার সিস্টেম, আমার প্রথম আর্ডুইনো প্রজেক্ট। এর সোর্স কোড দিয়েছেন ফেভেলপার গ্রেগরি অয়ন, সোর্স কোড গিটহাবে আছে। </p>
+                    <p class="desc">এ বছরের প্রজেক্ট। স্মার্ট সয়েল ময়শ্চার সিস্টেম, আমার প্রথম আর্ডুইনো প্রজেক্ট। এর সোর্স কোড দিয়েছেন ডেভেলপার গ্রেগরি অয়ন, সোর্স কোড গিটহাবে আছে।</p>
                 </figcaption>
             </figure>
             <figure class="gallery-item">
@@ -436,7 +487,7 @@
                 <figcaption>
                     <span class="caption">শিক্ষা উৎসব ২০২৪</span>
                     <time class="date" datetime="2024">২০২৪</time>
-                    <p class="desc">২০২৪ সালের শিক্ষা উৎসবে বিজ্ঞান প্রজেক্ট।লালা থেকে ডি এন এ বের করার এক্সপেরিমেন্ট।</p>
+                    <p class="desc">২০২৪ সালের শিক্ষা উৎসবে বিজ্ঞান প্রজেক্ট। লালা থেকে ডি এন এ বের করার এক্সপেরিমেন্ট।</p>
                 </figcaption>
             </figure>
             <figure class="gallery-item">
@@ -446,7 +497,7 @@
                 <figcaption>
                     <span class="caption">শিক্ষা উৎসব ২০২৫</span>
                     <time class="date" datetime="2025">২০২৫</time>
-                    <p class="desc">২০২৫ সালের শিক্ষা উৎসবে বিজ্ঞান প্রজেক্ট।আমার জীবনের প্রথম সঅফল বিজ্ঞান প্রজেক্ট।</p>
+                    <p class="desc">২০২৫ সালের শিক্ষা উৎসবে বিজ্ঞান প্রজেক্ট। আমার জীবনের প্রথম সফল বিজ্ঞান প্রজেক্ট।</p>
                 </figcaption>
             </figure>
             </div>
@@ -468,16 +519,16 @@
         </section>
 
         <a href="./writeforus/" style="display:inline-block; padding:12px 24px; background:#0b4f6c; color:#fff; text-decoration:none; border-radius:8px; font-weight:bold; margin-top: 1rem;">জ্ঞানতরঙ্গের একজন লেখক হতে আবেদন করুন</a>
-<section>
-    <div class="social-links">
-        <a href="./pythonbook.html" target="_blank" rel="noopener noreferrer" class="fb-btn">
-            পাইথন ইবুক/ View File →
-        </a>
-        <a href="https://photos.app.goo.gl/Fbh2GAbqHjdVXEhr8" target="_blank" rel="noopener noreferrer" class="fb-btn">
-            প্রিন্ট করুন👋/ View File →
-        </a>
-    </div>
-</section>
+        <section>
+            <div class="social-links">
+                <a href="./pythonbook.html" target="_blank" rel="noopener noreferrer" class="fb-btn">
+                    পাইথন ইবুক/ View File →
+                </a>
+                <a href="https://photos.app.goo.gl/Fbh2GAbqHjdVXEhr8" target="_blank" rel="noopener noreferrer" class="fb-btn">
+                    প্রিন্ট করুন👋/ View File →
+                </a>
+            </div>
+        </section>
 
         <footer>
             <span>Built with clean HTML &amp; CSS</span>
@@ -485,14 +536,15 @@
         </footer>
     </div>
 
-    <!-- Fork me on GitHub Ribbon (শুধুমাত্র আপনার প্রোফাইল লিংক) -->
-    <a href="./pythonbook.html/" class="github-corner" aria-label="View source on GitHub">
+    <!-- Fork me on GitHub Ribbon -->
+    <a href="https://github.com/debojit25bd" target="_blank" rel="noopener noreferrer" class="github-corner" aria-label="View source on GitHub">
       <svg width="80" height="80" viewBox="0 0 250 250" style="fill:#151513; color:#fff; position: fixed; top: 0; border: 0; right: 0; z-index: 1000;" aria-hidden="true">
         <path d="M0,0 L115,115 L130,115 L142,0 L250,0 Z"></path>
         <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
         <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path>
       </svg>
     </a>
+
     <div class="lightbox" id="lightbox" aria-hidden="true">
         <img id="lightbox-img" src="" alt="">
         <div class="lightbox-caption" id="lightbox-caption"></div>
@@ -500,6 +552,63 @@
 
     <script>
     (function () {
+        // Boot Sequence
+        var bootScreen = document.getElementById('boot-screen');
+        var bootLog = document.getElementById('boot-log');
+        var bootSkip = document.getElementById('boot-skip');
+        var finished = false;
+
+        var bootLines = [
+            { type: 'INFO', text: 'Initializing debojit25bd environment...' },
+            { type: 'OK',   text: 'Mounted /home/pritom/portfolio' },
+            { type: 'OK',   text: 'Loaded modules: python, linux-cli, microcontrollers, open-source' },
+            { type: 'OK',   text: 'Started ggantorongo-editorial.service' },
+            { type: 'OK',   text: 'Reached target Portfolio Interface.' }
+        ];
+
+        function endBoot() {
+            if (finished || !bootScreen) return;
+            finished = true;
+            bootScreen.classList.add('hidden');
+            try { sessionStorage.setItem('pritom_booted', '1'); } catch (e) {}
+            setTimeout(function () {
+                bootScreen.style.display = 'none';
+            }, 380);
+        }
+
+        if (bootScreen && bootLog) {
+            var alreadyBooted = false;
+            try { alreadyBooted = sessionStorage.getItem('pritom_booted') === '1'; } catch (e) {}
+
+            if (alreadyBooted) {
+                bootScreen.style.display = 'none';
+            } else {
+                var idx = 0;
+                function nextLine() {
+                    if (finished) return;
+                    if (idx < bootLines.length) {
+                        var item = bootLines[idx];
+                        var p = document.createElement('p');
+                        if (item.type === 'OK') {
+                            p.innerHTML = '[ <span class="boot-ok">OK</span> ] ' + item.text;
+                        } else {
+                            p.innerHTML = '[ <span class="boot-info">INFO</span> ] ' + item.text;
+                        }
+                        bootLog.appendChild(p);
+                        idx++;
+                        setTimeout(nextLine, 190);
+                    } else {
+                        setTimeout(endBoot, 350);
+                    }
+                }
+                nextLine();
+                document.addEventListener('keydown', endBoot, { once: true });
+                bootScreen.addEventListener('click', endBoot);
+                if (bootSkip) bootSkip.addEventListener('click', endBoot);
+            }
+        }
+
+        // Lightbox Preview
         var box = document.getElementById('lightbox');
         var img = document.getElementById('lightbox-img');
         var cap = document.getElementById('lightbox-caption');
