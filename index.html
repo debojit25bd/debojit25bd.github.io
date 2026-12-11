@@ -552,7 +552,7 @@
 
     <script>
     (function () {
-        // Boot Sequence
+        // Boot Sequence (runs on every load / reload)
         var bootScreen = document.getElementById('boot-screen');
         var bootLog = document.getElementById('boot-log');
         var bootSkip = document.getElementById('boot-skip');
@@ -570,42 +570,34 @@
             if (finished || !bootScreen) return;
             finished = true;
             bootScreen.classList.add('hidden');
-            try { sessionStorage.setItem('pritom_booted', '1'); } catch (e) {}
             setTimeout(function () {
                 bootScreen.style.display = 'none';
             }, 380);
         }
 
         if (bootScreen && bootLog) {
-            var alreadyBooted = false;
-            try { alreadyBooted = sessionStorage.getItem('pritom_booted') === '1'; } catch (e) {}
-
-            if (alreadyBooted) {
-                bootScreen.style.display = 'none';
-            } else {
-                var idx = 0;
-                function nextLine() {
-                    if (finished) return;
-                    if (idx < bootLines.length) {
-                        var item = bootLines[idx];
-                        var p = document.createElement('p');
-                        if (item.type === 'OK') {
-                            p.innerHTML = '[ <span class="boot-ok">OK</span> ] ' + item.text;
-                        } else {
-                            p.innerHTML = '[ <span class="boot-info">INFO</span> ] ' + item.text;
-                        }
-                        bootLog.appendChild(p);
-                        idx++;
-                        setTimeout(nextLine, 190);
+            var idx = 0;
+            function nextLine() {
+                if (finished) return;
+                if (idx < bootLines.length) {
+                    var item = bootLines[idx];
+                    var p = document.createElement('p');
+                    if (item.type === 'OK') {
+                        p.innerHTML = '[ <span class="boot-ok">OK</span> ] ' + item.text;
                     } else {
-                        setTimeout(endBoot, 350);
+                        p.innerHTML = '[ <span class="boot-info">INFO</span> ] ' + item.text;
                     }
+                    bootLog.appendChild(p);
+                    idx++;
+                    setTimeout(nextLine, 190);
+                } else {
+                    setTimeout(endBoot, 350);
                 }
-                nextLine();
-                document.addEventListener('keydown', endBoot, { once: true });
-                bootScreen.addEventListener('click', endBoot);
-                if (bootSkip) bootSkip.addEventListener('click', endBoot);
             }
+            nextLine();
+            document.addEventListener('keydown', endBoot, { once: true });
+            bootScreen.addEventListener('click', endBoot);
+            if (bootSkip) bootSkip.addEventListener('click', endBoot);
         }
 
         // Lightbox Preview
